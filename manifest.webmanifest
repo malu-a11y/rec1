@@ -1,0 +1,19 @@
+{
+  "name": "USB Audio Recorder",
+  "short_name": "USB Recorder",
+  "description": "Androidに接続したUSBオーディオ入力を録音します。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101a22",
+  "theme_color": "#101a22",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

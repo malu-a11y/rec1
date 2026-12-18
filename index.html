@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101a22">
+    <meta name="description" content="Androidに接続したUSBオーディオインターフェースの入力を録音します。">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <title>USB Audio Recorder</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="USB Audio Recorder ホーム">
+          <span class="brand-mark" aria-hidden="true">●</span>
+          <span>USB Audio Recorder</span>
+        </a>
+        <span class="offline-indicator"><span class="online-dot"></span><span id="network-status">オンライン</span></span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">ANDROID AUDIO CAPTURE</p>
+        <h1 id="page-title">音を、そのまま録る。</h1>
+        <p class="intro-copy">USBオーディオインターフェースの入力を録音して、端末に保存します。</p>
+      </section>
+
+      <section class="panel input-panel" aria-labelledby="input-title">
+        <div class="section-heading">
+          <div>
+            <p class="step-label">STEP 1</p>
+            <h2 id="input-title">入力を選択</h2>
+          </div>
+          <span id="device-state" class="device-state">未確認</span>
+        </div>
+        <label for="audio-input">オーディオ入力</label>
+        <div class="input-row">
+          <select id="audio-input" disabled aria-describedby="input-help">
+            <option value="">「入力を確認」を押してください</option>
+          </select>
+          <button id="refresh-devices" class="button button-secondary" type="button">入力を確認</button>
+        </div>
+        <p id="input-help" class="help-text">USB機器を接続したあと、マイクの使用を許可してください。</p>
+        <p id="error-message" class="error-message" role="alert" hidden></p>
+      </section>
+
+      <section class="panel recorder-panel" aria-labelledby="record-title">
+        <div class="section-heading">
+          <div>
+            <p class="step-label">STEP 2</p>
+            <h2 id="record-title">録音</h2>
+          </div>
+          <span id="record-state" class="record-state"><span class="record-dot"></span>待機中</span>
+        </div>
+        <div class="recorder-display">
+          <span class="timer-label">録音時間</span>
+          <output id="recording-time" class="timer" aria-live="off">00:00:00</output>
+          <span id="audio-details" class="audio-details">入力を選択してください</span>
+        </div>
+        <button id="record-button" class="button button-record" type="button" disabled>
+          <span class="record-button-icon" aria-hidden="true"></span>
+          <span>録音開始</span>
+        </button>
+        <p class="help-text recording-note">録音データはこの端末のブラウザー内に保存されます。</p>
+      </section>
+
+      <section class="recordings-section" aria-labelledby="recordings-title">
+        <div class="section-heading recordings-heading">
+          <div>
+            <p class="step-label">YOUR AUDIO</p>
+            <h2 id="recordings-title">録音リスト</h2>
+          </div>
+          <span id="recording-count" class="count-badge">0件</span>
+        </div>
+        <div id="recordings-list" class="recordings-list" aria-live="polite">
+          <div class="empty-state">
+            <span class="empty-icon" aria-hidden="true">♫</span>
+            <p>録音はまだありません</p>
+            <span>録音を停止すると、ここに保存されます。</span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>オフラインでも録音・再生できます。初回はオンラインでアプリを読み込んでください。</p>
+        <p>USB入力が見つからない場合は、Androidが機器を音声入力として認識しているかご確認ください。</p>
+      </footer>
+    </main>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
