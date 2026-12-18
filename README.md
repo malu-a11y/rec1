@@ -19,4 +19,6 @@ WebアプリからUSBポートを直接操作するのではなく、Androidと�
 
 ## 配信
 
-リポジトリのファイルをHTTPS対応の静的ホスティングに配置してください。ビルドや外部ライブラリは不要です。サービスワーカーの更新を確実に反映するため、配信時に古いファイルを長期間キャッシュしない設定を推奨します。
+このリポジトリではGitHub Pagesで公開できます。GitHubの [Pages設定](https://github.com/malu-a11y/rec1/settings/pages) で Build and deployment の Source を「GitHub Actions」に設定してください。`main`へのpushでデプロイされ、公開先は `https://malu-a11y.github.io/rec1/` です。
+
+その他の静的ホスティングでも、リポジトリのファイルをHTTPSで配信すれば利用できます。ビルドや外部ライブラリは不要です。サービスワーカーの更新を確実に反映するため、配信時に古いファイルを長期間キャッシュしない設定を推奨します。
