@@ -27,16 +27,14 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Prepare app files
+        run: |
+          mkdir -p _site
+          cp index.html styles.css app.js sw.js manifest.webmanifest icon.svg _site/
       - name: Upload app files
         uses: actions/upload-pages-artifact@v3
         with:
-          path: |
-            index.html
-            styles.css
-            app.js
-            sw.js
-            manifest.webmanifest
-            icon.svg
+          path: _site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
