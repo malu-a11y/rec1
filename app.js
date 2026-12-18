@@ -5,7 +5,6 @@ const elements = {
   audioInput: document.querySelector("#audio-input"),
   deviceState: document.querySelector("#device-state"),
   errorMessage: document.querySelector("#error-message"),
-  networkStatus: document.querySelector("#network-status"),
   recordButton: document.querySelector("#record-button"),
   recordingCount: document.querySelector("#recording-count"),
   recordingTime: document.querySelector("#recording-time"),
@@ -329,24 +328,15 @@ async function renderRecordings() {
   recordings.forEach((recording) => elements.recordingsList.append(createRecordingCard(recording)));
 }
 
-function updateNetworkStatus() {
-  const online = navigator.onLine;
-  elements.networkStatus.textContent = online ? "オンライン" : "オフライン";
-  elements.networkStatus.parentElement.classList.toggle("is-offline", !online);
-}
-
 elements.refreshDevices.addEventListener("click", refreshDevices);
 elements.audioInput.addEventListener("change", updateAudioDetails);
 elements.recordButton.addEventListener("click", () => {
   if (recorder?.state === "recording") stopRecording();
   else startRecording();
 });
-window.addEventListener("online", updateNetworkStatus);
-window.addEventListener("offline", updateNetworkStatus);
 window.addEventListener("pagehide", () => currentObjectUrls.forEach((url) => URL.revokeObjectURL(url)));
 
 async function initialize() {
-  updateNetworkStatus();
   try {
     db = await openDatabase();
     await renderRecordings();
